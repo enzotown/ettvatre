@@ -4,7 +4,7 @@
  * allt stå stilla. Den som rör sig efter signalen studsar bara tillbaka ett
  * steg — inget går förlorat, målet är kvar. Lyssnandet är uppgiften.
  *
- * Ingen speechSynthesis: rösten är färdiga mp3:or via ljud/rosten.js.
+ * Rösten är färdiga mp3:or via ljud/rosten.js (aldrig webbläsarens talsyntes).
  * Testkrok: window.__rt
  */
 (function () {
@@ -69,7 +69,7 @@
   function say(t) {
     texten = t; textTid = 0;
     if (window.__rost && window.__rost(t)) return true;
-    return false;                      /* aldrig speechSynthesis */
+    return false;                      /* aldrig talsyntes */
   }
   function stoppRost() { if (window.__rostStopp) window.__rostStopp(); }
 
