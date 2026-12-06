@@ -1,5 +1,5 @@
 /* Offline efter första besöket. Bumpa CACHE när något i appen ändras. */
-var CACHE = 'kotten-ettvatre-v3';
+var CACHE = 'kotten-ettvatre-v4';
 var ASSETS = [
   './', './index.html', './app.js', './kotten.js', './sma-ljud.js',
   './manifest.webmanifest', './larare.html',

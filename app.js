@@ -78,7 +78,7 @@
   var G = {
     fas: 'intro', fasT: 0, p: 0.03, stjarnor: 0, tagna: [false, false, false, false],
     haller: false, rort: false, klocka: false, tid: 0, senastRord: -9,
-    fart: 0.135, ter: [], hint: false, hintSagd: false,
+    fart: 0.052, ter: [], hint: false, hintSagd: false,
     partiklar: [], kottVand: 0, festT: 0, kapA: 0, skak: 0
   };
   var igenRuta = null, startRuta = null;
@@ -588,12 +588,15 @@
     torka();
 
     if (G.fas === 'go' && G.haller) {
-      G.p += G.fart * dt;
-      G.rort = true;
-      G.senastRord = G.tid;
-      if (!G.klocka) klocka();          /* rör man sig börjar ramsan om */
-      if (G.tid - (G.senasteSteg || 0) > 0.22) { G.senasteSteg = G.tid; stegLjud(); }
-      if (G.p > 1) { G.p = 1; if (G.fas !== 'fest') fest(); }
+      /* barnet går bara medan ramsan pågår – efter en fångst väntar man på nästa ramsa */
+      if (!G.klocka) klocka();
+      if (G.klocka) {
+        G.p += G.fart * dt;
+        G.rort = true;
+        G.senastRord = G.tid;
+        if (G.tid - (G.senasteSteg || 0) > 0.22) { G.senasteSteg = G.tid; stegLjud(); }
+        if (G.p > 1) { G.p = 1; if (G.fas !== 'fest') fest(); }
+      }
     }
     if (G.fas === 'signal') {
       G.fasT += dt;
