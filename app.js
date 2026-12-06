@@ -510,7 +510,7 @@
 
   function fryst() {
     G.fas = 'fryst'; G.fasT = 0;
-    if (G.rort) { say(Math.random() < 0.5 ? 'Bra fryst!' : 'Stilla som en staty!'); frysLjud(); }
+    if (G.rort) { say(Math.random() < 0.5 ? 'Bra fryst!' : 'Stilla som en staty!'); frysLjud(); stjarnaKoll(); }
     G.rort = false;
     sen(1.0, function () { if (G.fas === 'fryst') { G.fas = 'go'; G.fasT = 0; say('Grönt ljus!'); } });
   }
@@ -547,14 +547,14 @@
   }
 
   function stjarnaKoll() {
-    for (var i = 0; i < MAL.length; i++) {
-      if (!G.tagna[i] && G.p >= MAL[i] - 0.001) {
-        G.tagna[i] = true; G.stjarnor++;
-        var p = bp(MAL[i]);
-        gnistor(p.x, p.y, 12);
-        pling();
-        if (G.stjarnor === 4) fest();
-      }
+    /* stjärna bara för en fryst som barnet klarade – den som bara håller
+       fingret nere blir tagen varje gång och får ingen stjärna */
+    if (G.stjarnor < 4) {
+      G.tagna[G.stjarnor] = true;
+      G.stjarnor++;
+      var p = bp(G.p);
+      gnistor(p.x, p.y, 12);
+      pling();
     }
   }
 
@@ -593,8 +593,7 @@
       G.senastRord = G.tid;
       if (!G.klocka) klocka();          /* rör man sig börjar ramsan om */
       if (G.tid - (G.senasteSteg || 0) > 0.22) { G.senasteSteg = G.tid; stegLjud(); }
-      if (G.p > 1) { G.p = 1; stjarnaKoll(); if (G.fas !== 'fest') fest(); }
-      else stjarnaKoll();
+      if (G.p > 1) { G.p = 1; if (G.fas !== 'fest') fest(); }
     }
     if (G.fas === 'signal') {
       G.fasT += dt;
