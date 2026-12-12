@@ -1,4 +1,33 @@
-# Ett, två, tre – rött ljus!
+# Rött ljus
+
+Rött ljus is a learning app for children on [Skolappar](https://www.skolappar.org).
+
+## Play it
+
+**https://ettvatre.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
+In the catalogue: https://www.skolappar.org/app/ettvatre
+
+> Håll fingret på skärmen och smyg framåt medan rösten räknar – släpp och stå stilla när den säger »Rött ljus!«. Den klassiska frysleken som tränar impulshämning och lyssnande.
+
+## About Skolappar
+
+[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
+children, made by parents who build apps for their own children with their AI agents. The apps are open
+source: free to play, free to share and free to build on.
+
+## Build your own
+
+Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
+build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
+
+Publish the app wherever you like:
+
+- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
+  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
+  pictures in Skolappar's style and AI of its own.
+- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
+
+## About this app
 
 Frysleken som alla barn kan: **håll fingret på skärmen och smyg framåt, och
 släpp när rösten säger "Rött ljus!"** Kotten står vid blomman med ryggen vänd och
@@ -65,3 +94,7 @@ Kör lokalt:
 ```sh
 cd spel/ettvatre && python3 -m http.server 8099
 ```
+
+## License
+
+MIT – free to use, share and change. See [LICENSE](LICENSE).
